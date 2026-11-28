@@ -4,7 +4,7 @@ use crate::env;
 
 /// The container for cached offsets to code.
 pub struct Offsets {
-    pub stage_base_pre_setup: usize,
+    pub stage_base_post_setup: usize,
     pub is_flat_stage: usize,
     pub set_stage_random_setting: usize,
     pub set_stage_additional_setting: usize,
@@ -17,7 +17,7 @@ impl Offsets {
         let text = unsafe { env::text() };
 
         Self {
-            stage_base_pre_setup: STAGE_BASE_PRE_SETUP_NEEDLE.find(text).unwrap(),
+            stage_base_post_setup: STAGE_BASE_POST_SETUP_NEEDLE.find(text).unwrap(),
             is_flat_stage: IS_FLAT_STAGE_NEEDLE.find(text).unwrap(),
             set_stage_random_setting: SET_STAGE_RANDOM_SETTING_NEEDLE.find(text).unwrap(),
             set_stage_additional_setting: SET_STAGE_ADDITIONAL_SETTING_NEEDLE.find(text).unwrap(),
@@ -87,7 +87,7 @@ enum FindNeedleError {
     Overflow,
 }
 
-static STAGE_BASE_PRE_SETUP_NEEDLE: Needle = Needle {
+static STAGE_BASE_POST_SETUP_NEEDLE: Needle = Needle {
     bytes: &[
         0xF8, 0x03, 0x00, 0xAA, // mov x24, x0
         0x20, 0x01, 0x3F, 0xD6, // blr x9

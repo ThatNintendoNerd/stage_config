@@ -2,8 +2,8 @@ use libc2::app::{GlobalStageParameter, StageBase, StageID};
 
 use crate::{config::Config, offsets::Offsets, stage};
 
-#[skyline::hook(offset = Offsets::get().stage_base_pre_setup)]
-fn stage_base_pre_setup(stage_base: &StageBase) {
+#[skyline::hook(offset = Offsets::get().stage_base_post_setup)]
+fn stage_base_post_setup(stage_base: &StageBase) {
     original!()(stage_base);
 
     stage::register_dynamic_collision(stage_base);
@@ -30,7 +30,7 @@ fn set_stage_random_setting(stage_parameter: &mut GlobalStageParameter, seed: u3
 /// Installs all the function hooks.
 pub fn install() {
     skyline::install_hooks!(
-        stage_base_pre_setup,
+        stage_base_post_setup,
         is_flat_stage,
         set_stage_random_setting,
     );
